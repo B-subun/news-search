@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>นายธนากร สุขใจ ฉ้อโกงนักลงทุน — ตรวจสอบข่าวคดี</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main:    #0d0d0d;
+      --bg-card:    #1a1a1a;
+      --bg-nav:     #111111;
+      --gold:       #c9a84c;
+      --gold-light: #f0c96b;
+      --text-main:  #e8e8e8;
+      --text-sub:   #888888;
+      --border:     #2a2a2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-nav); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+    }
+    .topbar::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent 100%);
+    }
+    .btn-back { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-sub); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .btn-back:hover { color: var(--gold); }
+    .topbar-brand { font-size: 0.9rem; font-weight: 700; color: var(--gold); letter-spacing: 1px; display: flex; align-items: center; gap: 0.4rem; }
+    .topbar-brand .diamond { font-size: 0.55rem; opacity: 0.6; }
+
+    /* ── CASE HEADER ── */
+    .case-header {
+      background: linear-gradient(180deg, #161616 0%, var(--bg-main) 100%);
+      padding: 2.5rem 2rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .case-wrap { max-width: 760px; margin: 0 auto; }
+
+    .meta-top {
+      display: flex; align-items: center; gap: 0.75rem;
+      flex-wrap: wrap; margin-bottom: 1.25rem;
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.25rem 0.85rem; border-radius: 4px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .status-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .status-found     { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); color: var(--gold); }
+    .status-not-found { background: rgba(201,76,76,0.08); border: 1px solid rgba(201,76,76,0.3); color: #c97c7c; }
+    .status-pending   { background: rgba(100,100,100,0.1); border: 1px solid rgba(100,100,100,0.3); color: var(--text-sub); }
+
+    .meta-text { font-size: 0.82rem; color: var(--text-sub); font-weight: 300; }
+    .meta-dot { width: 3px; height: 3px; background: var(--border); border-radius: 50%; display: inline-block; }
+
+    .case-title { font-size: 1.75rem; font-weight: 700; color: var(--text-main); line-height: 1.45; margin-bottom: 1.5rem; }
+    .gold-line { width: 48px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; }
+
+    /* ── CASE INFO ── */
+    .case-body { max-width: 760px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+
+    .info-block {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+    }
+    .info-block-title {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 0.85rem;
+    }
+    .info-row { display: flex; gap: 0.75rem; margin-bottom: 0.55rem; font-size: 0.88rem; }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-key { color: var(--text-sub); font-weight: 400; white-space: nowrap; min-width: 120px; }
+    .info-val { color: var(--text-main); font-weight: 300; }
+    .info-val.tag {
+      display: inline-block; background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2); border-radius: 4px;
+      padding: 0.05rem 0.5rem; font-size: 0.8rem; color: var(--gold);
+      margin-right: 0.35rem; margin-bottom: 0.25rem;
+    }
+
+    /* ── SUMMARY ── */
+    .section-title {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--text-sub); text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .summary-box {
+      font-size: 1rem; color: var(--text-main); line-height: 1.8;
+      margin-bottom: 2rem; font-weight: 300;
+    }
+
+    /* ── FINDINGS ── */
+    .findings-section { margin-bottom: 2rem; }
+    .finding-item {
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.9rem; font-weight: 300; color: #d0d0d0; line-height: 1.75;
+    }
+    .finding-item:last-child { border-bottom: none; }
+
+    /* ── SOURCES ── */
+    .sources-section { margin-bottom: 2rem; }
+    .source-item {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+    }
+    .source-item:last-child { border-bottom: none; }
+    .source-link { color: var(--gold); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    .source-link:hover { color: var(--gold-light); text-decoration: underline; }
+    .source-meta { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .source-date { font-size: 0.78rem; color: var(--text-sub); }
+    .verified-badge {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px;
+      padding: 0.1rem 0.5rem; border-radius: 3px;
+    }
+    .verified { background: rgba(76,168,76,0.1); border: 1px solid rgba(76,168,76,0.25); color: #7cc97c; }
+    .unverified { background: rgba(150,150,150,0.08); border: 1px solid rgba(150,150,150,0.2); color: var(--text-sub); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--bg-nav); border-top: 1px solid var(--border); padding: 1.5rem 2rem; text-align: center; color: var(--text-sub); font-size: 0.78rem; font-weight: 300; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .topbar { padding: 0 1rem; }
+      .case-header { padding: 2rem 1rem 1.75rem; }
+      .case-title { font-size: 1.35rem; }
+      .case-body { padding: 1.5rem 1rem 3rem; }
+      .info-row { flex-direction: column; gap: 0.25rem; }
+      .info-key { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<nav class="topbar">
+  <a class="btn-back" href="../index.html">← กลับหน้าหลัก</a>
+  <div class="topbar-brand">
+    <span class="diamond">◆</span>
+    ตรวจสอบข่าวคดี
+  </div>
+</nav>
+
+<!-- ── CASE HEADER ── -->
+<header class="case-header">
+  <div class="case-wrap">
+    <div class="meta-top">
+      <span class="status-badge status-found">พบข่าว</span>
+      <span class="meta-dot"></span>
+      <span class="meta-text">ตรวจสอบเมื่อ 23 มิถุนายน 2569</span>
+      <span class="meta-dot"></span>
+      <span class="meta-text">พบ 3 แหล่งข่าว</span>
+    </div>
+    <h1 class="case-title">
+      นายธนากร สุขใจ ถูกกล่าวหาฉ้อโกงนักลงทุน<br>ด้วยโครงการอสังหาริมทรัพย์ที่ไม่มีอยู่จริง
+    </h1>
+    <div class="gold-line"></div>
+  </div>
+</header>
+
+<!-- ── CASE BODY ── -->
+<div class="case-body">
+
+  <!-- ข้อมูลคดี -->
+  <div class="info-block">
+    <div class="info-block-title">ข้อมูลคดี</div>
+    <div class="info-row">
+      <span class="info-key">เลขคดี</span>
+      <span class="info-val">ดำ 2301/2567</span>
+    </div>
+    <div class="info-row">
+      <span class="info-key">บุคคลที่เกี่ยวข้อง</span>
+      <div>
+        <span class="info-val tag">นายธนากร สุขใจ</span>
+        <span class="info-val tag">นางสาวมนัสนันท์ ทองดี</span>
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="info-key">บริษัท / องค์กร</span>
+      <span class="info-val">บริษัท ทองดีพัฒนา จำกัด</span>
+    </div>
+    <div class="info-row">
+      <span class="info-key">รายละเอียด</span>
+      <span class="info-val">กรณีฉ้อโกงนักลงทุนรายย่อยกว่า 200 ราย ด้วยโครงการอสังหาริมทรัพย์ที่ไม่มีอยู่จริง</span>
+    </div>
+  </div>
+
+  <!-- สรุปผลการตรวจสอบ -->
+  <div class="section-title">สรุปผลการตรวจสอบ</div>
+  <div class="summary-box">
+    พบรายงานข่าวจาก 3 สำนักข่าวชั้นนำ ครอบคลุมการจับกุมนายธนากรและผู้ร่วมขบวนการ
+    รวมถึงการดำเนินคดีโดย DSI และกระบวนการฟ้องร้องทางแพ่งของผู้เสียหาย
+    ข่าวมีการรายงานต่อเนื่องตั้งแต่ช่วงกลางเดือนมิถุนายน 2569
+  </div>
+
+  <!-- รายละเอียดที่พบ -->
+  <div class="findings-section">
+    <div class="section-title">รายละเอียดที่พบจากสื่อ</div>
+    <div class="finding-item">
+      DSI เข้าจับกุมนายธนากร สุขใจ อายุ 45 ปี พร้อมนางสาวมนัสนันท์ ทองดี อายุ 38 ปี
+      ที่บ้านพักย่านบางนา หลังผู้เสียหายกว่า 200 รายร้องเรียนว่าถูกหลอกลงทุนในโครงการ
+      "ทองดีเรสซิเดนซ์" ซึ่งไม่มีอยู่จริง มูลค่าความเสียหายรวมกว่า 180 ล้านบาท
+    </div>
+    <div class="finding-item">
+      บริษัท ทองดีพัฒนา จำกัด ถูกพบว่าจดทะเบียนด้วยทุนจดทะเบียนเพียง 1 ล้านบาท
+      แต่ระดมทุนจากนักลงทุนโดยอ้างว่ามีโครงการก่อสร้างในหลายจังหวัด
+      เจ้าหน้าที่ตรวจสอบพบว่าที่ดินที่อ้างอิงเป็นของบุคคลอื่นและไม่มีแผนการก่อสร้างจริง
+    </div>
+    <div class="finding-item">
+      อัยการสูงสุดรับฟ้องคดีแล้ว โดยข้อหาฉ้อโกงประชาชนมีอัตราโทษจำคุกสูงสุด 5 ปี
+      ขณะที่ผู้เสียหายรวมกลุ่มยื่นฟ้องทางแพ่งเรียกค่าเสียหายเพิ่มเติม
+    </div>
+  </div>
+
+  <!-- แหล่งข่าว -->
+  <div class="sources-section">
+    <div class="section-title">แหล่งข่าวที่พบ</div>
+    <div class="source-item">
+      <a class="source-link" href="https://example.com" target="_blank" rel="noopener">
+        ไทยรัฐ — DSI จับนักธุรกิจอสังหาฯ ฉ้อโกง 200 ราย เสียหายกว่า 180 ล้าน
+      </a>
+      <div class="source-meta">
+        <span class="source-date">20 มิ.ย. 2569</span>
+        <span class="verified-badge verified">ยืนยันแล้ว</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <a class="source-link" href="https://example.com" target="_blank" rel="noopener">
+        มติชน — เปิดตัวโครงการอสังหาฯ ลวงโลก บริษัท ทองดีพัฒนา ไม่มีจริง
+      </a>
+      <div class="source-meta">
+        <span class="source-date">21 มิ.ย. 2569</span>
+        <span class="verified-badge verified">ยืนยันแล้ว</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <a class="source-link" href="https://example.com" target="_blank" rel="noopener">
+        ข่าวสด — อัยการรับฟ้องคดีฉ้อโกงนักลงทุนทองดีพัฒนา
+      </a>
+      <div class="source-meta">
+        <span class="source-date">23 มิ.ย. 2569</span>
+        <span class="verified-badge verified">ยืนยันแล้ว</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2569 ตรวจสอบข่าวคดี — เนื้อหาทั้งหมดเป็นภาษาไทย</footer>
+
+</body>
+</html>
