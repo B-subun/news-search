@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI เปลี่ยนโฉมวงการข่าวไทย — รายการค้นหา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main:   #0d0d0d;
+      --bg-card:   #1a1a1a;
+      --bg-nav:    #111111;
+      --gold:      #c9a84c;
+      --gold-light:#f0c96b;
+      --text-main: #e8e8e8;
+      --text-sub:  #888888;
+      --border:    #2a2a2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 56px;
+    }
+
+    .topbar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent 100%);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+      padding: 0.4rem 0;
+    }
+
+    .btn-back:hover { color: var(--gold); }
+
+    .btn-back .arrow { font-size: 1rem; line-height: 1; }
+
+    .topbar-brand {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .topbar-brand .diamond { font-size: 0.55rem; opacity: 0.6; }
+
+    /* ── ARTICLE HEADER ── */
+    .article-header {
+      background: linear-gradient(180deg, #161616 0%, var(--bg-main) 100%);
+      padding: 3rem 2rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      border-radius: 4px;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-dot {
+      width: 3px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .meta-text {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-weight: 300;
+    }
+
+    .article-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 1.5rem;
+    }
+
+    .gold-line {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+    }
+
+    /* ── ARTICLE BODY ── */
+    .article-body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text-main);
+      line-height: 1.8;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-body p {
+      font-size: 0.97rem;
+      font-weight: 300;
+      color: #d0d0d0;
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+    }
+
+    .article-body p:last-of-type { margin-bottom: 0; }
+
+    .quote-block {
+      border-left: 3px solid var(--gold);
+      margin: 1.75rem 0;
+      padding: 1rem 1.5rem;
+      background: rgba(201, 168, 76, 0.04);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .quote-block p {
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--text-main);
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .quote-attribution {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    /* ── SOURCE ── */
+    .source-section {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .source-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .source-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .source-link:hover { color: var(--gold-light); text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-nav);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      font-weight: 300;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .topbar          { padding: 0 1rem; }
+      .article-header  { padding: 2rem 1rem 2rem; }
+      .article-title   { font-size: 1.35rem; }
+      .article-body    { padding: 2rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<nav class="topbar">
+  <a class="btn-back" href="../index.html">
+    <span class="arrow">←</span> กลับหน้าหลัก
+  </a>
+  <div class="topbar-brand">
+    <span class="diamond">◆</span>
+    รายการค้นหา
+  </div>
+</nav>
+
+<!-- ── ARTICLE HEADER ── -->
+<header class="article-header">
+  <div class="article-wrap">
+    <div class="meta-row">
+      <span class="badge">เทคโนโลยี</span>
+      <span class="meta-dot"></span>
+      <span class="meta-text">23 มิถุนายน 2569</span>
+      <span class="meta-dot"></span>
+      <span class="meta-text">สมชาย ใจดี</span>
+      <span class="meta-dot"></span>
+      <span class="meta-text">ไทยเทคนิวส์</span>
+    </div>
+    <h1 class="article-title">
+      AI เปลี่ยนโฉมวงการข่าวไทย:<br>บรรณาธิการอัตโนมัติเริ่มใช้งานจริงในปี 2569
+    </h1>
+    <div class="gold-line"></div>
+  </div>
+</header>
+
+<!-- ── ARTICLE BODY ── -->
+<article class="article-body">
+
+  <p class="lead">
+    สำนักข่าวชั้นนำของไทยหลายแห่งเริ่มนำระบบ AI มาช่วยคัดกรองและสรุปข่าวอัตโนมัติ
+    ลดเวลาการทำงานของนักข่าวลงกว่า 40% โดยยังคงให้บรรณาธิการมนุษย์ตรวจสอบก่อนเผยแพร่ทุกครั้ง
+  </p>
+
+  <p>
+    กรุงเทพฯ — ในช่วงครึ่งปีแรกของปี 2569 สำนักข่าวชั้นนำของไทยอย่างน้อย 5 แห่ง
+    ประกาศนำระบบปัญญาประดิษฐ์ (AI) เข้ามาเป็นส่วนหนึ่งของกระบวนการผลิตข่าว
+    ทั้งในด้านการคัดกรองข้อมูล การสรุปเนื้อหา และการจัดหมวดหมู่ข่าวสาร
+    ซึ่งถือเป็นการเปลี่ยนแปลงครั้งใหญ่ที่สุดของวงการสื่อไทยในรอบทศวรรษ
+  </p>
+
+  <p>
+    ผู้อำนวยการฝ่ายบรรณาธิการของสำนักข่าวแห่งหนึ่งในกรุงเทพฯ เปิดเผยว่า
+    ระบบ AI ที่นำมาใช้สามารถประมวลผลข่าวจากแหล่งต่าง ๆ ทั่วโลกได้กว่า 10,000 รายการต่อวัน
+    โดยใช้เวลาเพียงไม่กี่นาที เทียบกับทีมนักข่าวที่อาจต้องใช้เวลาหลายชั่วโมงสำหรับปริมาณงานเดียวกัน
+  </p>
+
+  <div class="quote-block">
+    <p>"เราไม่ได้ใช้ AI แทนนักข่าว แต่ใช้มันเป็นเครื่องมือช่วยกรองข้อมูลเบื้องต้น
+    บรรณาธิการมนุษย์ยังคงเป็นผู้ตัดสินใจขั้นสุดท้ายก่อนเผยแพร่ทุกชิ้นงาน"</p>
+    <span class="quote-attribution">— ผู้อำนวยการฝ่ายบรรณาธิการ สำนักข่าวแห่งหนึ่งในกรุงเทพฯ</span>
+  </div>
+
+  <p>
+    ผลการศึกษาเบื้องต้นพบว่า การนำ AI มาช่วยในกระบวนการผลิตข่าวช่วยลดเวลาการทำงาน
+    ในส่วนการคัดกรองและสรุปข่าวลงได้ถึง 40% ทำให้นักข่าวมีเวลามากขึ้นสำหรับการสืบค้นข่าวเชิงลึก
+    การสัมภาษณ์แหล่งข่าว และการวิเคราะห์ข้อมูลที่ซับซ้อน
+  </p>
+
+  <p>
+    รองศาสตราจารย์ ดร.วรรณา พิทักษ์ชน นักวิชาการด้านสื่อสารมวลชนจากมหาวิทยาลัยแห่งหนึ่งในกรุงเทพฯ
+    มองว่าแนวโน้มนี้เป็นสิ่งที่หลีกเลี่ยงไม่ได้ในยุคดิจิทัล
+  </p>
+
+  <div class="quote-block">
+    <p>"คำถามสำคัญไม่ใช่ว่า AI จะเข้ามาแทนนักข่าวหรือไม่ แต่คือวงการสื่อไทยจะปรับตัวอย่างไร
+    เพื่อให้ได้ประโยชน์สูงสุดจากเทคโนโลยีนี้ โดยยังคงรักษาจริยธรรมวิชาชีพไว้"</p>
+    <span class="quote-attribution">— รศ.ดร.วรรณา พิทักษ์ชน นักวิชาการด้านสื่อสารมวลชน</span>
+  </div>
+
+  <p>
+    อย่างไรก็ตาม ยังมีข้อกังวลเกี่ยวกับความแม่นยำของระบบ AI ในการสรุปข่าว
+    โดยเฉพาะในกรณีที่เกี่ยวกับบริบทท้องถิ่นของไทยหรือการใช้ภาษาที่มีความซับซ้อน
+    ผู้เชี่ยวชาญแนะนำให้สำนักข่าวยังคงรักษาทีมบรรณาธิการมนุษย์ไว้เพื่อตรวจสอบ
+    ความถูกต้องและความเหมาะสมของเนื้อหาก่อนเผยแพร่ทุกครั้ง
+  </p>
+
+  <p>
+    นักวิเคราะห์ในวงการสื่อคาดว่า ภายในปี 2572 สำนักข่าวไทยอย่างน้อยครึ่งหนึ่งจะนำระบบ AI
+    มาใช้ในรูปแบบใดรูปแบบหนึ่ง ซึ่งจะส่งผลต่อรูปแบบการจ้างงานและทักษะที่ต้องการในวงการนี้
+    อย่างมีนัยสำคัญ
+  </p>
+
+  <div class="source-section">
+    <div class="source-label">ที่มา</div>
+    <a class="source-link" href="https://example.com" target="_blank" rel="noopener">
+      ไทยเทคนิวส์ — example.com
+    </a>
+  </div>
+
+</article>
+
+<footer>© 2569 รายการค้นหา — เนื้อหาทั้งหมดเป็นภาษาไทย</footer>
+
+</body>
+</html>
